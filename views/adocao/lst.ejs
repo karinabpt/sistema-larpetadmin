@@ -58,7 +58,7 @@
                 <tbody>
                     <% adocoes.forEach(a => { %>
                         <tr>
-                            <td><%= a.animal %></td>
+                            <td><%= a.animal ? a.animal.nome : "Animal não encontrado" %></td>
                             <td><%= a.adotante %></td>
                             <td><%= a.telefone %></td>
                             <td><%= a.endereco %></td>
