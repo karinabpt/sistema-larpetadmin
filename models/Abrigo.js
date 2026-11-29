@@ -8,5 +8,5 @@ const AbrigoSchema = new conexao.Schema({
     responsavel: { type: String, required: true, trim: true }
 });
 
-const Abrigo = conexao.model("Abrigo", AbrigoSchema);
+const Abrigo = conexao.model("Abrigo", AbrigoSchema,"abrigos");
 export default Abrigo;

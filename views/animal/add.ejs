@@ -1,0 +1,94 @@
+
+<%- include("../cabecalho.ejs") %>
+
+<main class="flex-grow-1 container py-3">
+
+    <div class="page-header mb-4">
+        <h1><i class="bi bi-plus-circle"></i> Novo Animal</h1>
+        <p class="text-muted">Cadastre um novo animal e vincule-o a um abrigo</p>
+    </div>
+
+    <% if (erro) { %>
+        <div class="alert alert-danger"><%= erro %></div>
+    <% } %>
+
+    <div class="card p-4 shadow-sm">
+        <form method="post" action="/animal/add/ok" autocomplete="off">
+
+            <div class="mb-3">
+                <label for="nome" class="form-label">Nome do animal <span class="text-danger">*</span></label>
+                <input type="text" minlength="2" maxlength="50" class="form-control"
+                    id="nome" name="nome" placeholder="Ex: Bob"
+                    value="<%= animal.nome || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="especie" class="form-label">Espécie <span class="text-danger">*</span></label>
+                <select class="form-select" id="especie" name="especie" required>
+                    <option value="">Selecione a espécie</option>
+                    <option value="Cachorro" <%= animal.especie === "Cachorro" ? "selected" : "" %>>Cachorro</option>
+                    <option value="Gato" <%= animal.especie === "Gato" ? "selected" : "" %>>Gato</option>
+                    <option value="Outro" <%= animal.especie === "Outro" ? "selected" : "" %>>Outro</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="raca" class="form-label">Raça <span class="text-danger">*</span></label>
+                <input type="text" minlength="2" maxlength="50" class="form-control"
+                    id="raca" name="raca" placeholder="Ex: Labrador"
+                    value="<%= animal.raca || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="porte" class="form-label">Porte <span class="text-danger">*</span></label>
+                <select class="form-select" id="porte" name="porte" required>
+                    <option value="">Selecione o porte</option>
+                    <option value="Pequeno" <%= animal.porte === "Pequeno" ? "selected" : "" %>>Pequeno</option>
+                    <option value="Médio" <%= animal.porte === "Médio" ? "selected" : "" %>>Médio</option>
+                    <option value="Grande" <%= animal.porte === "Grande" ? "selected" : "" %>>Grande</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="sexo" class="form-label">Sexo <span class="text-danger">*</span></label>
+                <select class="form-select" id="sexo" name="sexo" required>
+                    <option value="">Selecione o sexo</option>
+                    <option value="Macho" <%= animal.sexo === "Macho" ? "selected" : "" %>>Macho</option>
+                    <option value="Fêmea" <%= animal.sexo === "Fêmea" ? "selected" : "" %>>Fêmea</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                <select class="form-select" id="status" name="status" required>
+                    <option value="">Selecione o status</option>
+                    <option value="Disponível" <%= animal.status === "Disponível" ? "selected" : "" %>>Disponível</option>
+                    <option value="Adotado" <%= animal.status === "Adotado" ? "selected" : "" %>>Adotado</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="abrigo" class="form-label">Abrigo <span class="text-danger">*</span></label>
+                <select class="form-select" id="abrigo" name="abrigo" required>
+                    <option value="">Selecione o abrigo</option>
+                    <% abrigos.forEach(a => { %>
+                        <option value="<%= a._id %>">
+                            <%= a.nome %>
+                        </option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i> Cadastrar Animal
+                </button>
+                <a href="/animal/lst" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+<%- include("../rodape.ejs") %>
