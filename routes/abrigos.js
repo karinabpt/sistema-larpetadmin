@@ -13,17 +13,19 @@ router.get("/lst", async (req, res) => {
     }
 });
 
-// Filtro/Pesquisa pelo atributo: nome
+// Filtro/Pesquisa pelos atributos: nome ou cidade
 router.post("/lst", async (req, res) => {
     try {
         const { pesquisar } = req.body;
         const texto = pesquisar.trim().slice(0, 50).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const abrigos = await Abrigo.find({ nome: new RegExp(texto, "i") });
+        const busca = new RegExp(texto, "i");
+        const abrigos = await Abrigo.find({ $or: [{ nome: busca }, { cidade: busca }] });
         res.render("abrigo/lst", { abrigos, pesquisar, pagina: "abrigos" });
     } catch (erro) {
         res.render("erro", { mensagem: "Não foi possível pesquisar os abrigos.", pagina: "abrigos" });
     }
 });
+
 
 // Create: abrir o formulário de cadastro
 router.get("/add", (req, res) => {
