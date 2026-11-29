@@ -13,12 +13,10 @@
         </a>
     </div>
 
-    <!-- Pesquisa por animal ou adotante -->
+    <!-- Pesquisa por nome do animal ou adotante -->
     <form method="post" action="/adocao/lst" class="row g-2 mb-3">
         <div class="col-md-6">
-            <input type="text" name="pesquisar"
-                value="<%= pesquisar || '' %>"
-                maxlength="50" class="form-control"
+            <input type="text" name="pesquisar" value="<%= pesquisar || '' %>" maxlength="50" class="form-control"
                 placeholder="Pesquisar por animal ou adotante">
         </div>
         <div class="col-auto">
@@ -28,18 +26,18 @@
             <a href="/adocao/lst" class="btn btn-secondary">Limpar</a>
         </div>
     </form>
-
-    <% if (adocoes.length === 0) { %>
-
+    
+    <% if (adocoes.length===0) { %>
+    
         <div class="alert alert-info">
             <% if (pesquisar) { %>
                 Nenhuma adoção encontrada para "<%= pesquisar %>".
-            <% } else { %>
-                Nenhuma adoção cadastrada.
-            <% } %>
+                    <% } else { %>
+                        Nenhuma adoção cadastrada.
+                        <% } %>
         </div>
-
-    <% } else { %>
+    
+        <% } else { %>
 
         <!-- Tabela de adoções -->
         <div class="table-responsive">

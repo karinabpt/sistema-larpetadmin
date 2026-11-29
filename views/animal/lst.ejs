@@ -13,12 +13,11 @@
         </a>
     </div>
 
-    <!-- Pesquisa por nome ou status-->
+    <!-- Pesquisa por nome ou status -->
     <form method="post" action="/animal/lst" class="row g-2 mb-3">
         <div class="col-md-6">
-            <input type="text" name="pesquisar"
-                value="<%= pesquisar || '' %>" maxlength="50"
-                class="form-control" placeholder="Pesquisar por nome ou status">
+            <input type="text" name="pesquisar" value="<%= pesquisar || '' %>" maxlength="50" class="form-control"
+                placeholder="Pesquisar por nome ou status">
         </div>
         <div class="col-auto">
             <button type="submit" class="btn btn-primary">
@@ -27,18 +26,18 @@
             <a href="/animal/lst" class="btn btn-secondary">Limpar</a>
         </div>
     </form>
-
-    <% if (animais.length === 0) { %>
-
+    
+    <% if (animais.length===0) { %>
+    
         <div class="alert alert-info">
             <% if (pesquisar) { %>
                 Nenhum animal encontrado para "<%= pesquisar %>".
-            <% } else { %>
-                Nenhum animal cadastrado.
-            <% } %>
+                    <% } else { %>
+                        Nenhum animal cadastrado.
+                        <% } %>
         </div>
-
-    <% } else { %>
+    
+        <% } else { %>
 
         <!-- Tabela de animais -->
         <div class="table-responsive">

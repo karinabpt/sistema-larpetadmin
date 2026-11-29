@@ -1,3 +1,4 @@
+
 import express from "express";
 import Animal from "../models/Animal.js";
 import Abrigo from "../models/Abrigo.js";
@@ -22,7 +23,7 @@ router.get("/lst", async (req, res) => {
     }
 });
 
-/// Filtro/Pesquisa pelo nome ou status do animal
+// Filtro/Pesquisa pelo nome ou status do animal
 router.post("/lst", async (req, res) => {
     try {
         const { pesquisar } = req.body;
@@ -190,7 +191,7 @@ router.post("/del/:id", async (req, res) => {
     }
 });
 
-// Read: visualizar um registro
+// Read: detalhes do registro
 router.get("/det/:id", async (req, res) => {
     try {
         const animal = await Animal.findById(req.params.id).populate("abrigo");

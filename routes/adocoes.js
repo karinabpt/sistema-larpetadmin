@@ -255,7 +255,7 @@ router.post("/del/:id", async (req, res) => {
     }
 });
 
-// Read: visualizar um registro
+// Read: detalhes do registro
 router.get("/det/:id", async (req, res) => {
     try {
         const adocao = await Adocao.findById(req.params.id).populate("animal");

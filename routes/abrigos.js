@@ -26,6 +26,7 @@ router.post("/lst", async (req, res) => {
     }
 });
 
+
 // Create: abrir o formulário de cadastro
 router.get("/add", (req, res) => {
     res.render("abrigo/add", { abrigo: {}, erro: null, pagina: "abrigos" });
@@ -90,7 +91,7 @@ router.post("/del/:id", async (req, res) => {
     }
 });
 
-// Read: visualizar um registro
+// Read: detalhes do registro
 router.get("/det/:id", async (req, res) => {
     try {
         const abrigo = await Abrigo.findById(req.params.id);
