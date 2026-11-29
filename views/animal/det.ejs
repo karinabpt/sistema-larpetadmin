@@ -1,0 +1,52 @@
+<%- include("../cabecalho.ejs") %>
+
+    <main class="flex-grow-1 container py-3">
+
+        <div class="page-header mb-4">
+            <h1>Detalhes do Animal</h1>
+            <p class="text-muted">Visualize os dados do animal e o abrigo vinculado</p>
+        </div>
+
+        <div class="card p-4 shadow-sm sem-selecao">
+            <dl class="det-lista">
+                <dt>Nome</dt>
+                <dd>
+                    <%= animal.nome %>
+                </dd>
+                <dt>Espécie</dt>
+                <dd>
+                    <%= animal.especie %>
+                </dd>
+                <dt>Raça</dt>
+                <dd>
+                    <%= animal.raca %>
+                </dd>
+                <dt>Porte</dt>
+                <dd>
+                    <%= animal.porte %>
+                </dd>
+                <dt>Sexo</dt>
+                <dd>
+                    <%= animal.sexo %>
+                </dd>
+                <dt>Status</dt>
+                <dd>
+                    <%= animal.status %>
+                </dd>
+                <dt>Abrigo</dt>
+                <dd>
+                    <%= animal.abrigo ? animal.abrigo.nome : "" %>
+                </dd>
+            </dl>
+
+            <div class="d-flex gap-2 mt-4">
+                <a href="/animal/edt/<%= animal._id %>" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Editar Animal
+                </a>
+                <a href="/animal/lst" class="btn btn-secondary">Voltar</a>
+            </div>
+        </div>
+
+    </main>
+
+    <%- include("../rodape.ejs") %>

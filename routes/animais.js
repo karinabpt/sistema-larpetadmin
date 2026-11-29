@@ -1,4 +1,3 @@
-
 import express from "express";
 import Animal from "../models/Animal.js";
 import Abrigo from "../models/Abrigo.js";
@@ -23,15 +22,20 @@ router.get("/lst", async (req, res) => {
     }
 });
 
-// Filtro/Pesquisa pelo atributo: nome
+/// Filtro/Pesquisa pelo nome ou status do animal
 router.post("/lst", async (req, res) => {
     try {
         const { pesquisar } = req.body;
-        const texto = (pesquisar || "").trim().slice(0, 50)
+
+        const texto = pesquisar.trim()
+            .slice(0, 50)
             .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
         const animais = await Animal.find({
-            nome: new RegExp(texto, "i")
+            $or: [
+                { nome: new RegExp(texto, "i") },
+                { status: new RegExp(texto, "i") }
+            ]
         }).populate("abrigo");
 
         res.render("animal/lst", {
@@ -39,8 +43,10 @@ router.post("/lst", async (req, res) => {
             pesquisar,
             pagina: "animais"
         });
+
     } catch (erro) {
         console.log(erro);
+
         res.render("erro", {
             mensagem: "Não foi possível pesquisar os animais.",
             pagina: "animais"
@@ -181,6 +187,20 @@ router.post("/del/:id", async (req, res) => {
             mensagem: "Não foi possível excluir. ID inválido.",
             pagina: "animais"
         });
+    }
+});
+
+// Read: visualizar um registro
+router.get("/det/:id", async (req, res) => {
+    try {
+        const animal = await Animal.findById(req.params.id).populate("abrigo");
+        if (!animal) {
+            return res.render("erro", { mensagem: "Animal não encontrado.", pagina: "animais" });
+        }
+        res.render("animal/det", { animal, pagina: "animais" });
+    } catch (erro) {
+        console.log(erro);
+        res.render("erro", { mensagem: "ID inválido.", pagina: "animais" });
     }
 });
 

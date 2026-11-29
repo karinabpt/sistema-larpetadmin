@@ -13,12 +13,13 @@ router.get("/lst", async (req, res) => {
     }
 });
 
-// Filtro/Pesquisa pelo atributo: nome
+// Filtro/Pesquisa pelos atributos: nome ou cidade
 router.post("/lst", async (req, res) => {
     try {
         const { pesquisar } = req.body;
         const texto = pesquisar.trim().slice(0, 50).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const abrigos = await Abrigo.find({ nome: new RegExp(texto, "i") });
+        const busca = new RegExp(texto, "i");
+        const abrigos = await Abrigo.find({ $or: [{ nome: busca }, { cidade: busca }] });
         res.render("abrigo/lst", { abrigos, pesquisar, pagina: "abrigos" });
     } catch (erro) {
         res.render("erro", { mensagem: "Não foi possível pesquisar os abrigos.", pagina: "abrigos" });
@@ -86,6 +87,19 @@ router.post("/del/:id", async (req, res) => {
         res.redirect("/abrigo/lst");
     } catch (erro) {
         res.render("erro", { mensagem: "Não foi possível excluir. ID inválido.", pagina: "abrigos" });
+    }
+});
+
+// Read: visualizar um registro
+router.get("/det/:id", async (req, res) => {
+    try {
+        const abrigo = await Abrigo.findById(req.params.id);
+        if (!abrigo) {
+            return res.render("erro", { mensagem: "Abrigo não encontrado.", pagina: "abrigos" });
+        }
+        res.render("abrigo/det", { abrigo, pagina: "abrigos" });
+    } catch (erro) {
+        res.render("erro", { mensagem: "ID inválido.", pagina: "abrigos" });
     }
 });
 

@@ -1,0 +1,44 @@
+<%- include("../cabecalho.ejs") %>
+
+    <main class="flex-grow-1 container py-3">
+
+        <div class="page-header mb-4">
+            <h1>Detalhes da Adoção</h1>
+            <p class="text-muted">Visualize os dados do registro de adoção</p>
+        </div>
+
+        <div class="card p-4 shadow-sm sem-selecao">
+            <dl class="det-lista">
+                <dt>Animal</dt>
+                <dd>
+                    <%= adocao.animal ? adocao.animal.nome : "Animal não encontrado" %>
+                </dd>
+                <dt>Adotante</dt>
+                <dd>
+                    <%= adocao.adotante %>
+                </dd>
+                <dt>Telefone</dt>
+                <dd>
+                    <%= adocao.telefone %>
+                </dd>
+                <dt>Endereço</dt>
+                <dd>
+                    <%= adocao.endereco %>
+                </dd>
+                <dt>Data da adoção</dt>
+                <dd>
+                    <%= adocao.dataAdocao %>
+                </dd>
+            </dl>
+
+            <div class="d-flex gap-2 mt-4">
+                <a href="/adocao/edt/<%= adocao._id %>" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Editar Adoção
+                </a>
+                <a href="/adocao/lst" class="btn btn-secondary">Voltar</a>
+            </div>
+        </div>
+
+    </main>
+
+    <%- include("../rodape.ejs") %>

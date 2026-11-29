@@ -12,11 +12,11 @@
         </a>
     </div>
 
-    <!-- Pesquisa por nome -->
+    <!-- Pesquisa por nome do abrigo ou cidade -->
     <form method="post" action="/abrigo/lst" class="row g-2 mb-3">
         <div class="col-md-6">
             <input type="text" name="pesquisar" value="<%= pesquisar %>" maxlength="50" class="form-control"
-                placeholder="Pesquisar por nome do abrigo">
+                placeholder="Pesquisar por nome do abrigo ou cidade">
         </div>
         <div class="col-auto">
             <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Buscar</button>
@@ -55,6 +55,7 @@
                             <td><%= a.cidade %></td>
                             <td><%= a.telefone %></td>
                             <td class="text-end">
+                                <a href="/abrigo/det/<%= a._id %>" class="btn btn-sm btn-secondary"><i class="bi bi-eye"></i></a>
                                 <a href="/abrigo/edt/<%= a._id %>" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
                                 <form method="post" action="/abrigo/del/<%= a._id %>" class="d-inline"
                                     onsubmit="return confirm('Excluir este abrigo?');">

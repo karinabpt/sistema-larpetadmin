@@ -1,5 +1,3 @@
-
-
 import express from "express";
 import Adocao from "../models/Adocao.js";
 import Animal from "../models/Animal.js";
@@ -26,25 +24,29 @@ router.get("/lst", async (req, res) => {
     }
 });
 
-// Filtro/Pesquisa pelo atributo: animal
+// Filtro/Pesquisa pelo nome do animal ou do adotante
 router.post("/lst", async (req, res) => {
     try {
         const { pesquisar } = req.body;
 
-        const texto = (pesquisar || "").trim().slice(0, 50)
+        const texto = pesquisar.trim()
+            .slice(0, 50)
             .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-        // Localiza animais pelo nome
-        const animaisEncontrados = await Animal.find({
+        // Pesquisa os animais pelo nome
+        const animais = await Animal.find({
             nome: new RegExp(texto, "i")
         });
 
-        // Monta uma lista com os IDs dos animais encontrados
-        const idsAnimais = animaisEncontrados.map(a => a._id);
+        // Obtém os IDs dos animais encontrados
+        const idsAnimais = animais.map(a => a._id);
 
-        // Busca adoções relacionadas aos animais
+        // Pesquisa pelo nome do adotante ou pelo animal
         const adocoes = await Adocao.find({
-            animal: { $in: idsAnimais }
+            $or: [
+                { adotante: { $regex: texto, $options: "i" } },
+                { animal: { $in: idsAnimais } }
+            ]
         }).populate("animal");
 
         res.render("adocao/lst", {
@@ -55,6 +57,7 @@ router.post("/lst", async (req, res) => {
 
     } catch (erro) {
         console.log(erro);
+
         res.render("erro", {
             mensagem: "Não foi possível pesquisar as adoções.",
             pagina: "adocoes"
@@ -249,6 +252,20 @@ router.post("/del/:id", async (req, res) => {
             mensagem: "Não foi possível excluir. ID inválido.",
             pagina: "adocoes"
         });
+    }
+});
+
+// Read: visualizar um registro
+router.get("/det/:id", async (req, res) => {
+    try {
+        const adocao = await Adocao.findById(req.params.id).populate("animal");
+        if (!adocao) {
+            return res.render("erro", { mensagem: "Adoção não encontrada.", pagina: "adocoes" });
+        }
+        res.render("adocao/det", { adocao, pagina: "adocoes" });
+    } catch (erro) {
+        console.log(erro);
+        res.render("erro", { mensagem: "ID inválido.", pagina: "adocoes" });
     }
 });
 

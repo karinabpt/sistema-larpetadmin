@@ -13,12 +13,12 @@
         </a>
     </div>
 
-    <!-- Pesquisa por nome -->
+    <!-- Pesquisa por nome ou status-->
     <form method="post" action="/animal/lst" class="row g-2 mb-3">
         <div class="col-md-6">
             <input type="text" name="pesquisar"
                 value="<%= pesquisar || '' %>" maxlength="50"
-                class="form-control" placeholder="Pesquisar por nome do animal">
+                class="form-control" placeholder="Pesquisar por nome ou status">
         </div>
         <div class="col-auto">
             <button type="submit" class="btn btn-primary">
@@ -68,6 +68,7 @@
                             <td><%= a.abrigo ? a.abrigo.nome : '' %></td>
 
                             <td class="text-end">
+                                <a href="/animal/det/<%= a._id %>" class="btn btn-sm btn-secondary"><i class="bi bi-eye"></i></a>
                                 <a href="/animal/edt/<%= a._id %>"
                                     class="btn btn-sm btn-warning">
                                     <i class="bi bi-pencil"></i>
